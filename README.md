@@ -2,6 +2,8 @@
 
 Одностраничный сайт 30-дневного марафона Be the Change (непокорная лайф).
 
+Адрес: https://nepokornaia.ru (файл `CNAME`).
+
 - `index.html` — сайт
 - `img/kristina.jpg` — фото
 
