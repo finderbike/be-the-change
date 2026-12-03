@@ -442,10 +442,9 @@ footer .legal a{text-decoration:underline;text-underline-offset:2px}
   </div>
 </footer>
 
-<script src="https://auth.robokassa.ru/Merchant/bundle/robokassa_iframe.js"></script>
 <script>
 {
-  /* Оплата через Робокассу. Все кнопки с data-join открывают окно оплаты.
+  /* Оплата через Робокассу. Все кнопки с data-join ведут на страницу оплаты.
      SIGNATURE = md5("bethechange:1490:0:Пароль#1") - пароль на сайте не хранится.
      TEST_SIGNATURE = md5("bethechange:1490:0:Тестовый пароль#1"), включается адресом сайта с ?test=1 */
   const PAY = {
@@ -472,13 +471,7 @@ footer .legal a{text-decoration:underline;text-underline-offset:2px}
 
   for (const a of document.querySelectorAll("a[data-join]")) {
     if (!sig) continue;
-    a.href = payUrl;
-    a.addEventListener("click", e => {
-      if (window.Robokassa && typeof Robokassa.StartPayment === "function") {
-        e.preventDefault();
-        Robokassa.StartPayment(params);
-      }
-    });
+    a.href = payUrl; /* полноэкранная оплата: всплывающее окно Робокассы после оплаты не возвращает на страницу с каналом */
   }
 }
 </script>
