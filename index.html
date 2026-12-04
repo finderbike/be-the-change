@@ -467,10 +467,13 @@ footer .legal a{text-decoration:underline;text-underline-offset:2px}
     SignatureValue: sig
   };
   if (isTest) params.IsTest = 1;
-  const payUrl = "https://auth.robokassa.ru/Merchant/Index.aspx?" + new URLSearchParams(params);
+  /* Боевая оплата с 04.12.2026: многоразовая ссылка из кабинета Робокассы (Центр продаж - Платёжный виджет - «Ссылка»).
+     Подпись ставит сама Робокасса, пароль #1 не нужен. Прежняя SIGNATURE не сходилась с паролем #1 и давала ошибку 29.
+     В ссылке: 1 490 ₽, чек «Услуга, без НДС», после оплаты oplata-88156f76.html, при отказе oplata-ne-proshla.html */
+  const LIVE_URL = "https://auth.robokassa.ru/merchant/Invoice/6dQoKJiVr06jlB2uWDmVSQ";
+  const payUrl = isTest ? "https://auth.robokassa.ru/Merchant/Index.aspx?" + new URLSearchParams(params) : LIVE_URL;
 
   for (const a of document.querySelectorAll("a[data-join]")) {
-    if (!sig) continue;
     a.href = payUrl; /* полноэкранная оплата: всплывающее окно Робокассы после оплаты не возвращает на страницу с каналом */
   }
 }
